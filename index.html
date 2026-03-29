@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <title>Batuhan | The Real Simulation</title>
+    <style>
+        body, html {
+            background-color: #000;
+            color: #fff;
+            font-family: 'Courier New', Courier, monospace;
+            margin: 0;
+            padding: 0;
+            width: 100vw;
+            height: 100vh;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+        }
+
+        #terminal-wrapper {
+            padding: 50px;
+            box-sizing: border-box;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+            z-index: 1;
+            transition: opacity 1.2s ease-in-out;
+        }
+
+        #main-text {
+            font-size: 28px; 
+            font-weight: bold;
+            line-height: 1.5;
+            white-space: pre-wrap;
+            margin-bottom: 20px;
+            color: #ffffff;
+        }
+
+        #glitch-flow {
+            font-size: 18px;
+            color: #15ff00; 
+            opacity: 0.5;
+            line-height: 1.2;
+            flex-grow: 1;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column-reverse;
+        }
+
+        /* Fotoğraf Konteynırı: Tam ortalama */
+        #final-photo-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            opacity: 0; /* Başlangıçta gizli */
+            z-index: 10;
+            transition: opacity 2s ease-in-out;
+            background-color: #000;
+        }
+
+        /* Fotoğrafın stili: Ekranı taşmasın */
+        #final-photo-container img {
+            max-width: 80%; /* Ekranın %80'i kadar */
+            max-height: 80%;
+            border: 1px solid #15ff00; /* Hafif hacker yeşili çerçeve */
+            box-shadow: 0 0 40px rgba(0, 255, 0, 0.15); /* Yeşil ışıltı */
+            border-radius: 4px;
+        }
+
+        .cursor {
+            display: inline-block;
+            width: 12px;
+            height: 28px;
+            background: #fff;
+            animation: blink 0.8s infinite;
+            vertical-align: middle;
+        }
+
+        @keyframes blink { 50% { opacity: 0; } }
+
+        /* CRT Tarama Çizgileri */
+        body::after {
+            content: "";
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.1) 50%), 
+                        linear-gradient(90deg, rgba(255, 0, 0, 0.02), rgba(0, 255, 0, 0.01), rgba(0, 0, 255, 0.02));
+            background-size: 100% 3px, 3px 100%;
+            pointer-events: none;
+            z-index: 20;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="terminal-wrapper">
+        <div id="main-text"></div>
+        <div id="glitch-flow"></div>
+    </div>
+
+    <div id="final-photo-container">
+        <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAlgAAAJYCAYAAAC+ZpdaAAAACXBIWXMAAAsTAAALEwEAmpwYAAAKT2lDQ1BQaG90b3Nob3AgSUNDIAAgpA==" alt="Simulation Reveal">
+    </div>
+
+    <script>
+        const myText = "Merhaba!\n\nBen Batuhan.\n\nSen de eğer farklı kafalardaysan ve simülasyondan çıkmak istiyorsan hoş geldin.\n\nBu kanal pek çok konuda hizmet vermek üzere açılmıştır.\n\nYayınlar PC ve IRL olmak üzere yurt içi ve dışından devam edecektir.\n\n[SİSTEM_ERİŞİMI: ONAYLANDI]\n[DOSYA_ACILIYOR: SimulationReveal.png]";
+        
+        const mainDisplay = document.getElementById('main-text');
+        const flowDisplay = document.getElementById('glitch-flow');
+        const terminalWrapper = document.getElementById('terminal-wrapper');
+        const photoContainer = document.getElementById('final-photo-container');
+        let i = 0;
+        let glitchInterval;
+
+        function typeWriter() {
+            if (i < myText.length) {
+                mainDisplay.innerHTML = myText.slice(0, i) + '<span class="cursor"></span>';
+                i++;
+                setTimeout(typeWriter, 40);
+            } else {
+                mainDisplay.innerHTML = myText;
+                glitchInterval = setInterval(generateGlitch, 100); 
+                
+                // SAHNE BİTİŞİ: 5 saniye kod aksın, sonra fotoğraf gelsin.
+                setTimeout(endScene, 5000); 
+            }
+        }
+
+        const codes = [
+            "DECRYPTING_REALITY_CORE...",
+            "SUCCESS: RENDER_OBJECT_ID_099",
+            "BYPASSING_RESTRICTIONS...",
+            "SESS_ID: " + Math.random().toString(16).slice(2, 10),
+            "WARNING: SYSTEM_OVERRIDE_IN_PROGRESS",
+            "EXECUTING: DISPLAY --FULLSCREEN",
+            "SIGNAL_STRENGTH: OPTIMAL",
+            "LOGGING: Finalizing simulation exit...",
+            "00 11 01 01 10 10 01 01"
+        ];
+
+        function generateGlitch() {
+            const line = document.createElement('div');
+            line.textContent = ">> " + codes[Math.floor(Math.random() * codes.length)];
+            flowDisplay.prepend(line); 
+            if (flowDisplay.childNodes.length > 35) flowDisplay.removeChild(flowDisplay.lastChild);
+        }
+
+        function endScene() {
+            clearInterval(glitchInterval); 
+            terminalWrapper.style.opacity = '0'; 
+            setTimeout(() => {
+                photoContainer.style.opacity = '1'; 
+            }, 800); 
+        }
+
+        typeWriter();
+    </script>
+</body>
+</html>
